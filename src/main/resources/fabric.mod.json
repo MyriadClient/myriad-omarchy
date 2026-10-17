@@ -5,6 +5,7 @@
 	"name": "Myriad Omarchy",
 	"description": "A Myriad theme that always matches your Omarchy system theme. Does nothing on systems without Omarchy.",
 	"authors": ["Myriad"],
+	"icon": "assets/myriad-omarchy/icon.png",
 	"license": "CC0-1.0",
 	"contact": {
 		"sources": "https://github.com/MyriadClient/myriad-omarchy",
