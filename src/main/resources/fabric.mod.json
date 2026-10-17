@@ -4,15 +4,15 @@
 	"version": "${version}",
 	"name": "Myriad Omarchy",
 	"description": "A Myriad theme that always matches your Omarchy system theme. Does nothing on systems without Omarchy.",
-	"authors": ["Myriad contributors"],
+	"authors": ["Myriad"],
 	"license": "CC0-1.0",
 	"contact": {
-		"sources": "https://github.com/fyzz-dev/myriad-omarchy",
-		"issues": "https://github.com/fyzz-dev/myriad-omarchy/issues"
+		"sources": "https://github.com/MyriadClient/myriad-omarchy",
+		"issues": "https://github.com/MyriadClient/myriad-omarchy/issues"
 	},
 	"environment": "client",
 	"entrypoints": {
-		"myriad": ["dev.myriad.omarchy.OmarchyAddon"]
+		"myriad": ["dev.myriadclient.omarchy.OmarchyAddon"]
 	},
 	"depends": {
 		"myriad": ">=${myriad_version}",

@@ -19,9 +19,9 @@ flatpak override --user --filesystem=~/.local/state/omarchy:ro org.prismlauncher
 ## Build
 
 `./gradlew build` writes the jar to `build/libs/`; `./gradlew runClient` starts the game with Myriad, Myriad
-Essentials and this addon. Myriad comes from its maven (`https://fyzz-dev.github.io/myriad`). To build against
+Essentials and this addon. Myriad comes from its maven (`https://maven.myriadclient.dev/releases`). To build against
 unreleased Myriad changes, run `./gradlew publishToMavenLocal` in the Myriad repository and add `mavenLocal()` to
-the repositories here. `./gradlew publishToMavenLocal` here makes the Myriad repo's dev client load this addon.
+`forRepositories(...)` in `build.gradle`. `./gradlew publishToMavenLocal` here makes the Myriad repo's dev client load this addon.
 
 ## How it works
 

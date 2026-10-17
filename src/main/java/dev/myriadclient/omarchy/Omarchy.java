@@ -1,7 +1,7 @@
-package dev.myriad.omarchy;
+package dev.myriadclient.omarchy;
 
-import dev.myriad.api.ui.ThemePalette;
-import dev.myriad.api.util.ColorUtil;
+import dev.myriadclient.api.ui.ThemePalette;
+import dev.myriadclient.api.util.ColorUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

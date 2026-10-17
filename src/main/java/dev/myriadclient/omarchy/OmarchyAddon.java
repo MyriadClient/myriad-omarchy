@@ -1,8 +1,8 @@
-package dev.myriad.omarchy;
+package dev.myriadclient.omarchy;
 
-import dev.myriad.api.addon.AddonContext;
-import dev.myriad.api.addon.MyriadAddon;
-import dev.myriad.api.ui.Theme;
+import dev.myriadclient.api.addon.AddonContext;
+import dev.myriadclient.api.addon.MyriadAddon;
+import dev.myriadclient.api.ui.Theme;
 
 /**
  * Adds an "Omarchy" theme that always matches the active Omarchy system theme, switching when you run
