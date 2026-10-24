@@ -2,7 +2,7 @@
 // built with, the dev client (`./gradlew runClient`, with Essentials), the check that only Myriad's API is used, and
 // publishing (`publishAddon`). `-PcoreDir=../myriad` builds against a core checkout next to this one.
 plugins {
-	id 'dev.myriadclient.addon' version '1.0.0'
+	id 'dev.myriadclient.addon' version '1.1.0'
 }
 
 version = project.mod_version
