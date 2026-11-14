@@ -1,5 +1,6 @@
-# Builds a tagged version and attaches the jar to a GitHub release. Tag with mod_version from gradle.properties:
-# `git tag v0.1.0 && git push --tags`.
+# Builds a tagged version and attaches the jar to a GitHub release, which Myriad offers players as an update. Tag with
+# mod_version from gradle.properties: `git tag v1.0.0 && git push origin v1.0.0`. The release notes are that version's
+# section of CHANGELOG.md (a "## 1.0.0" heading) if there is one.
 
 name: release
 on:
@@ -28,10 +29,18 @@ jobs:
         run: |
           version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
           [ "v$version" = "${GITHUB_REF_NAME}" ] || { echo "tag ${GITHUB_REF_NAME} but gradle.properties says $version"; exit 1; }
-      - name: build and test
+      - name: build
         run: ./gradlew build
+      - name: release notes
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          name=$(grep '^archives_base_name=' gradle.properties | cut -d= -f2)
+          [ -f CHANGELOG.md ] && awk -v v="$version" '/^## /{p = ($2 == v)} p' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "$name $version" > notes.md
+          # Which Minecraft it's for, from the built jar's fabric.mod.json: Myriad's update check only offers releases for the player's.
+          printf '\nMinecraft: %s\n' "$(unzip -p build/libs/$name-$version.jar fabric.mod.json | jq -r '.depends.minecraft')" >> notes.md
       - name: create the release
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          body_path: notes.md
           files: build/libs/*.jar
